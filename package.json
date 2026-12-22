@@ -1,0 +1,24 @@
+{
+  "name": "oauthpath",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OAuth readiness guides and live grounded agent investigation for AI agent builders",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^10.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}
