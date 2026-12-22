@@ -91,6 +91,8 @@ To guard against stale LLM training data, the 5 starter guides cite current 2026
 
 ## 5. Limitations & Scaling to 100 Apps
 
+
+- **Free-Tier Gemini API rate limits & transient spikes:** Per the assignment scope, the live deployment runs on a Free-Tier Gemini API key with automatic multi-model failover across `429` and `503` responses. During heavy back-to-back testing or brief upstream demand spikes, a live lookup may occasionally return a rate-limit/unavailable error—waiting ~30–60 seconds and retrying (or attaching a Paid-Tier key) resolves it.
 - **Serverless web-scraping limits:** Datacenter IPs (such as Vercel's) are occasionally blocked by search engines or anti-bot firewalls; connecting a dedicated Search API (Paid-Tier Gemini Google Search Grounding, Tavily, or Serper) will raise live citation hit-rates from model fallback to direct doc extraction.
 - **No authenticated browser automation yet:** For security and credential-hygiene reasons, the live agent investigates public docs rather than logging into a developer's provider console. Adding an optional local Playwright/MCP assistant (where the human logs in and the agent pre-fills non-secret metadata fields) is the natural next step.
 - **URL length ceiling for zero-DB sharing:** Live-generated `?guide=` links use URL-safe Base64 and fall back to copying Markdown if a payload exceeds safe URL length; moving to Vercel KV or Postgres enables short persistent share links.
